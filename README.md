@@ -1,12 +1,12 @@
-## About the Project
+# About the Project
 
-This is my Week 1 project for my Cybersecurity Internship.
+This is my password strength checker project for my Cybersecurity Internship.
 
-I made a simple password strength checker using Python. It takes a password from the user and checks how strong it is based on a few basic rules.
+I made this program using Python. It checks how strong a password is based on different rules and also looks for common passwords and patterns that can make a password easy to guess.
 
-The main purpose of this project is to understand how passwords are checked and why using a strong password is important.
+The main purpose of this project is to understand how password strength is checked and why using a strong password is important.
 
-## What does it check?
+# What does it check?
 
 The program checks whether the password:
 
@@ -15,25 +15,48 @@ The program checks whether the password:
 - Contains an uppercase letter.
 - Has a number.
 - Contains a special character.
+- Contains a common password or word.
+- Has predictable sequences like qwerty or 1234.
+- Has repeated characters.
+- Contains a year pattern like 2004.
 
-For every condition that is satisfied, the password gets 1 point. At the end, the program shows a score out of 5 and tells whether the password is Weak, Medium or Strong.
+It also calculates the estimated password entropy in bits.
 
-It also tells the user what is missing from their password.
+For every basic condition that is satisfied, the password gets 1 point. Points are reduced if common words or predictable patterns are found.
+
+At the end, the program shows a score out of 5 and tells whether the password is Weak, Medium or Strong.
 
 I used Python's `getpass` module so that the password stays hidden while typing.
 
-## What I used
+# What I used
+
 - Python
 - string module
 - getpass module
+- math module
+- re module
+- pathlib module
+- pytest
 
-## How to Run
+# Files
 
-1. Open the project folder in the terminal.
-2. Run `python passguard.py`.
-3. Enter a password when asked.
-4. Check the score and suggestions shown by the program.
+- `passguard.py` - Main password checker program.
+- `common.txt` - Contains a list of common passwords.
+- `test_passguard.py` - Contains automated tests for the program.
 
-## What I learned
+# How to Run
 
-While making this project, I got to practise using loops, if-else conditions and Python modules. I also understood how different password rules can be used to check password strength.
+- Open the project folder in the terminal.
+- Run `python passguard.py`.
+- Enter a password when asked.
+- Check the entropy, warnings and score shown by the program.
+
+* To run the automated tests, use:
+
+`python -m pytest -v`
+
+# What I learned
+
+While making this project, I got to practise using Python functions, loops, conditions and modules. I also learned about password entropy, common password detection and how predictable patterns can make passwords easier to guess.
+
+I also used pytest to write and run automated tests to check whether the different parts of my program were working correctly.
