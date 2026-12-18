@@ -1,6 +1,12 @@
+
+import hashlib
+import requests
+from unittest.mock import Mock, patch
+
 from passguard import (
     get_character_pool_size,
     estimate_entropy,
+    check_password_breach,
     contains_common_password,
     detect_patterns,
     calculate_base_score,
@@ -54,3 +60,34 @@ def test_medium_strength():
 
 def test_strong_strength():
     assert get_strength(5) == "Strong"
+
+def test_breach_found():
+    hash_value = hashlib.sha1("password".encode()).hexdigest().upper()
+    prefix = hash_value[:5]
+    suffix = hash_value[5:]
+
+    mock_response = Mock()
+    mock_response.text = suffix + ":123\n"
+
+    with patch("passguard.requests.get", return_value=mock_response) as mock_get:
+        assert check_password_breach("password") == 123
+        mock_get.assert_called_once()
+
+        sent_url = mock_get.call_args.args[0]
+        assert sent_url == "https://api.pwnedpasswords.com/range/" + prefix
+        assert hash_value not in sent_url
+
+def test_breach_not_found():
+    mock_response = Mock()
+    mock_response.text = "00000000000000000000000000000000000:1\n"
+
+    with patch("passguard.requests.get", return_value=mock_response):
+        assert check_password_breach("password") == 0
+
+def test_breach_timeout():
+    with patch("passguard.requests.get", side_effect=requests.exceptions.Timeout):
+        assert check_password_breach("password") is None
+
+def test_breach_connection_error():
+    with patch("passguard.requests.get", side_effect=requests.exceptions.ConnectionError):
+        assert check_password_breach("password") is None
